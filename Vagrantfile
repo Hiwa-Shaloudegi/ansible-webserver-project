@@ -13,6 +13,10 @@ Vagrant.configure("2") do |config|
       vb.memory = 1024
       vb.cpus = 1
     end
+
+    # Install Ansible on the Ansible VM
+    ansible.vm.provision "shell",
+      path: "bootstrap/install-ansible.sh"
   end
 
   # Web Server 1
