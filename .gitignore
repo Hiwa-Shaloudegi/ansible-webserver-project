@@ -1,0 +1,11 @@
+.vagrant
+
+# Ansible
+.retry
+
+# Editor
+.vscode
+.idea
+
+.env
+.env.
