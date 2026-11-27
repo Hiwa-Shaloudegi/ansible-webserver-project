@@ -1,0 +1,25 @@
+---
+- name: Update apt package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: "{{ nginx_package_name }}"
+    state: present
+    lock_timeout: 300
+
+- name: Ensure Nginx is running and enabled
+  ansible.builtin.service:
+    name: "{{ nginx_service_name }}"
+    state: started
+    enabled: true
+
+- name: Deploy website
+  ansible.builtin.template: # 'copy' for static fiels  
+    src: index.html.j2
+    dest: "{{ nginx_document_root }}/{{ nginx_index_file }}"
+    owner: www-data
+    group: www-data
+    mode: '0644'

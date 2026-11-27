@@ -1,0 +1,8 @@
+---
+nginx_package_name: nginx
+nginx_service_name: nginx
+nginx_document_root: /var/www/html
+nginx_index_file: index.html
+
+website_title: Nginx Web Server
+server_name: Default Web Server
